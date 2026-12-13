@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Mohammad Rifat Hasan — Forex Trading Basic Strategy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root{
+        --bg:#eef2ee; --surface:#ffffff; --surface2:#e3eae3;
+        --ink:#0d1d17; --muted:#52665c; --line:#cfdbd1;
+        --green:#0b8a5f; --green-ink:#076b49; --red:#d64545; --amber:#c47b12;
+        --hero-bg:#081711; --hero-surface:#0e241b; --hero-line:#1e3d2f;
+        --hero-ink:#eaf5ee; --hero-muted:#9db8a9; --mint:#2fd598;
+        --shadow:0 14px 34px rgba(10,40,28,.10);
+        --radius:18px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#08120e; --surface:#0f1f18; --surface2:#152a20;
+          --ink:#e9f4ed; --muted:#a7bdb0; --line:#21382c;
+          --green:#2fd598; --green-ink:#2fd598; --red:#ff7a72; --amber:#f0b35c;
+          --shadow:0 14px 34px rgba(0,0,0,.35);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+      body{margin:0;background:var(--bg);color:var(--ink);
+        font-family:"Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;
+        font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+      .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+      .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+      a{color:var(--green-ink)}
+      h1,h2,h3{line-height:1.25;margin:0}
+      p{margin:0}
+      section{scroll-margin-top:84px}
+
+      /* ---------- nav ---------- */
+      header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
+        backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+      .nav-in{display:flex;align-items:center;gap:16px;min-height:64px}
+      .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;padding:6px 0}
+      .brand .mark{width:38px;height:38px;border-radius:11px;background:var(--hero-bg);color:var(--mint);
+        display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;flex:none}
+      .brand small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;line-height:1.2}
+      nav.links{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+      nav.links a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15.5px;
+        padding:9px 11px;border-radius:10px}
+      nav.links a:hover{background:var(--surface2)}
+      nav.links a.cta{background:var(--green);color:#fff;font-weight:600}
+      @media (prefers-color-scheme: dark){ nav.links a.cta{color:#06231a} }
+      .burger{display:none;margin-left:auto;background:var(--surface);border:1px solid var(--line);
+        border-radius:11px;width:44px;height:44px;cursor:pointer;color:var(--ink);font-size:20px}
+      @media (max-width:880px){
+        .burger{display:block}
+        nav.links{display:none;position:absolute;top:64px;left:12px;right:12px;flex-direction:column;
+          background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:var(--shadow)}
+        nav.links.open{display:flex}
+        nav.links a{padding:12px 14px}
+      }
+
+      /* ---------- hero ---------- */
+      .hero{background:var(--hero-bg);color:var(--hero-ink);border-radius:0 0 28px 28px;overflow:hidden}
+      .hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;padding:52px 0 44px;align-items:center}
+      @media (max-width:880px){ .hero-in{grid-template-columns:1fr;padding:36px 0 34px;gap:28px} }
+      .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--hero-line);
+        background:var(--hero-surface);border-radius:999px;padding:6px 14px;font-size:14.5px;color:var(--hero-muted)}
+      .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--mint)}
+      .hero h1{font-size:clamp(34px,5.4vw,54px);font-weight:700;margin:18px 0 6px}
+      .hero h1 .latin{display:block;font-size:.52em;font-weight:600;color:var(--mint);letter-spacing:.01em;margin-bottom:8px}
+      .hero .lede{color:var(--hero-muted);font-size:18.5px;max-width:34em}
+      .hero .lede strong{color:var(--hero-ink)}
+      .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+      .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;
+        padding:13px 22px;border-radius:13px;border:1px solid transparent;cursor:pointer;font-size:16.5px;
+        font-family:inherit;min-height:50px}
+      .btn.primary{background:var(--mint);color:#052419}
+      .btn.ghost{background:transparent;color:var(--hero-ink);border-color:var(--hero-line)}
+      .btn.solid{background:var(--green);color:#fff}
+      @media (prefers-color-scheme: dark){ .btn.solid{color:#06231a} }
+      .btn.outline{background:var(--surface);color:var(--ink);border-color:var(--line)}
+      .pairs{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+      .pairs span{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--hero-muted);
+        border:1px solid var(--hero-line);border-radius:8px;padding:4px 10px}
+      .pairs-label{font-size:13.5px;color:var(--hero-muted);margin-top:26px;margin-bottom:-16px}
+
+      .chart-card{background:var(--hero-surface);border:1px solid var(--hero-line);border-radius:20px;padding:18px}
+      .chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+      .chart-head .pair{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:16px}
+      .chart-head .tf{color:var(--hero-muted);font-size:13.5px}
+      .chart-note{color:var(--hero-muted);font-size:13px;margin-top:10px}
+      #heroChart{width:100%;height:auto;display:block;margin-top:8px}
+      .candle{}
+
+      .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:-6px 0 0;padding-bottom:40px}
+      @media (max-width:880px){ .stats{grid-template-columns:repeat(2,1fr)} }
+      .stat{background:var(--hero-surface);border:1px solid var(--hero-line);border-radius:16px;padding:16px 18px}
+      .stat b{font-size:28px;display:block;line-height:1.15;color:var(--mint)}
+      .stat span{color:var(--hero-muted);font-size:14.5px}
+
+      /* ---------- sections ---------- */
+      .section{padding:64px 0 8px}
+      .sec-head{max-width:44em;margin-bottom:28px}
+      .sec-head .en{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--green-ink);font-weight:600}
+      .sec-head h2{font-size:clamp(27px,4vw,38px);margin:6px 0 8px}
+      .sec-head p{color:var(--muted)}
+      .grid{display:grid;gap:18px}
+      .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
+      @media (max-width:880px){ .g2,.g3{grid-template-columns:1fr} }
+      .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+        padding:24px;box-shadow:var(--shadow)}
+      .card h3{font-size:20px;margin-bottom:8px}
+      .card p{color:var(--muted)}
+      .card ul{margin:14px 0 0;padding:0;list-style:none}
+      .card ul li{padding:5px 0 5px 26px;position:relative;color:var(--ink)}
+      .card ul li::before{content:"✓";position:absolute;left:2px;color:var(--green-ink);font-weight:700}
+      .tag{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:3px 11px;
+        background:var(--surface2);color:var(--green-ink);margin-bottom:12px}
+      .tag.warn{background:color-mix(in srgb,var(--amber) 16%,var(--surface));color:var(--amber)}
+
+      /* about */
+      .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:22px;align-items:stretch}
+      @media (max-width:880px){ .about-grid{grid-template-columns:1fr} }
+      .profile{background:var(--hero-bg);color:var(--hero-ink);border-radius:var(--radius);padding:28px;
+        display:flex;flex-direction:column;gap:6px}
+      .profile .avatar{width:76px;height:76px;border-radius:20px;background:var(--hero-surface);
+        border:1px solid var(--hero-line);display:grid;place-items:center;
+        font-family:"IBM Plex Mono",monospace;font-size:24px;font-weight:600;color:var(--mint);margin-bottom:10px}
+      .profile h3{font-size:24px}
+      .profile .role{color:var(--mint);font-weight:600}
+      .profile p{color:var(--hero-muted)}
+      .profile .meta{margin-top:auto;padding-top:18px;border-top:1px solid var(--hero-line);
+        display:flex;gap:22px;flex-wrap:wrap}
+      .profile .meta b{display:block;font-size:21px;color:var(--hero-ink)}
+      .profile .meta span{color:var(--hero-muted);font-size:13.5px}
+      .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+      .chips span{border:1px solid var(--line);background:var(--bg);border-radius:999px;
+        padding:6px 14px;font-size:14.5px;font-weight:500}
+
+      /* strategy tabs */
+      .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+      .tabs button{font-family:inherit;font-size:15.5px;font-weight:600;cursor:pointer;
+        background:var(--surface);color:var(--ink);border:1px solid var(--line);
+        border-radius:999px;padding:11px 18px;min-height:46px}
+      .tabs button[aria-selected="true"]{background:var(--hero-bg);color:var(--mint);border-color:var(--hero-bg)}
+      .strat{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+      @media (max-width:880px){ .strat{grid-template-columns:1fr} }
+      .strat svg{width:100%;height:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+      .strat .rules{margin-top:14px;display:grid;gap:8px}
+      .strat .rules div{display:flex;gap:10px;align-items:flex-start}
+      .strat .rules b{flex:none;width:74px;color:var(--green-ink)}
+
+      /* case study */
+      .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:18px}
+      @media (max-width:880px){ .steps{grid-template-columns:1fr} }
+      .step{padding:16px 18px;border-top:3px solid var(--line)}
+      .step:nth-child(1){border-top-color:var(--amber)} .step:nth-child(2){border-top-color:var(--green)}
+      .step:nth-child(3){border-top-color:#3b82c4} .step:nth-child(4){border-top-color:var(--mint)}
+      .step b{display:block;margin-bottom:4px}
+      .step p{font-size:15.5px}
+
+      /* calculator */
+      .calc{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+      @media (max-width:880px){ .calc{grid-template-columns:1fr} }
+      .field{margin-bottom:16px}
+      .field label{display:block;font-weight:600;margin-bottom:6px;font-size:15.5px}
+      .field input,.field select,.field textarea{width:100%;font-family:inherit;font-size:16.5px;
+        padding:12px 14px;border:1px solid var(--line);border-radius:12px;
+        background:var(--bg);color:var(--ink);min-height:50px}
+      .field textarea{min-height:110px;resize:vertical}
+      .field small{color:var(--muted);font-size:13.5px}
+      .result{background:var(--hero-bg);color:var(--hero-ink);border-radius:16px;padding:22px;
+        display:flex;flex-direction:column;justify-content:center;gap:14px}
+      .result .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+        border-bottom:1px dashed var(--hero-line);padding-bottom:10px}
+      .result .row:last-child{border-bottom:0;padding-bottom:0}
+      .result span{color:var(--hero-muted);font-size:15px}
+      .result b{font-family:"IBM Plex Mono",monospace;font-size:24px;color:var(--mint)}
+      .result b.risk{color:#ffb3ad}
+
+      /* testimonials */
+      .quote{font-size:18px;line-height:1.7;color:var(--ink)}
+      .quote::before{content:"“";color:var(--green-ink);font-size:30px;line-height:0;vertical-align:-6px;margin-right:2px}
+      .who{margin-top:16px;display:flex;align-items:center;gap:12px}
+      .who .ini{width:44px;height:44px;border-radius:50%;background:var(--surface2);color:var(--green-ink);
+        display:grid;place-items:center;font-weight:700;flex:none}
+      .who b{display:block;line-height:1.3} .who span{color:var(--muted);font-size:14px}
+
+      /* resume */
+      .timeline{position:relative;margin-left:8px;padding-left:28px;border-left:2px solid var(--line)}
+      .tl{position:relative;padding-bottom:26px}
+      .tl:last-child{padding-bottom:4px}
+      .tl::before{content:"";position:absolute;left:-37px;top:7px;width:16px;height:16px;border-radius:50%;
+        background:var(--green);border:3px solid var(--bg)}
+      .tl .when{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--green-ink);font-weight:600}
+      .tl h3{font-size:19px;margin:2px 0 4px}
+      .tl p{color:var(--muted)}
+
+      /* blog */
+      .blog-card{display:flex;flex-direction:column}
+      .blog-card .date{color:var(--muted);font-size:14px;margin-bottom:8px}
+      .blog-card p{flex:1}
+      .blog-card button{margin-top:18px;align-self:flex-start}
+      dialog{border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);
+        max-width:min(680px,92vw);padding:0;box-shadow:var(--shadow)}
+      dialog::backdrop{background:rgba(4,18,12,.55)}
+      .dialog-in{padding:30px}
+      .dialog-in h3{font-size:25px;margin-bottom:14px}
+      .dialog-in p{color:var(--muted);margin-bottom:14px}
+      .dialog-in .close-row{display:flex;justify-content:flex-end;margin-top:8px}
+
+      /* contact + footer */
+      .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px}
+      @media (max-width:880px){ .contact-grid{grid-template-columns:1fr} }
+      .msg-out{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--line);
+        border-radius:12px;padding:16px;font-size:15.5px;min-height:96px;color:var(--muted)}
+      .msg-out.ready{color:var(--ink)}
+      footer{margin-top:72px;background:var(--hero-bg);color:var(--hero-muted);border-radius:28px 28px 0 0}
+      .foot-in{padding:38px 0 30px;display:grid;gap:16px}
+      .foot-in b{color:var(--hero-ink);font-size:19px}
+      .disclaimer{border:1px solid var(--hero-line);background:var(--hero-surface);
+        border-radius:14px;padding:16px 18px;font-size:14.5px}
+      .disclaimer b{color:#ffb3ad;font-size:15px}
+      .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+        transform:translate(-50%,80px);background:var(--hero-bg);color:var(--mint);
+        padding:13px 22px;border-radius:999px;font-weight:600;z-index:80;opacity:0;
+        transition:transform .3s ease,opacity .3s ease;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+      .toast.show{transform:translate(-50%,0);opacity:1}
+    </style>
+  </head>
+  <body>
+
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="#home">
+          <span class="mark">MRH</span>
+          <span>Mohammad Rifat Hasan<small>Forex Basic Strategy</small></span>
+        </a>
+        <button class="burger" id="burger" aria-label="মেনু খুলুন" aria-expanded="false">☰</button>
+        <nav class="links" id="navLinks" aria-label="প্রধান মেনু">
+          <a href="#home">Home</a>
+          <a href="#about">About Me</a>
+          <a href="#services">Services</a>
+          <a href="#work">Portfolio</a>
+          <a href="#cases">Case Studies</a>
+          <a href="#resume">Resume</a>
+          <a href="#blog">Blog</a>
+          <a href="#contact" class="cta">যোগাযোগ করুন</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ================= HOME ================= -->
+    <div class="hero" id="home">
+      <div class="wrap">
+        <div class="hero-in">
+          <div>
+            <span class="badge"><span class="dot"></span> ৫ বছরের Forex Trading অভিজ্ঞতা</span>
+            <h1>
+              <span class="latin">Mohammad Rifat Hasan</span>
+              Forex Trading-এর Basic Strategy, সহজ ভাষায়
+            </h1>
+            <p class="lede">জটিল indicator আর হাজারো signal-এর ভিড়ে নয় — <strong>support–resistance, trend, price action আর কঠোর risk management</strong> দিয়ে শান্তভাবে trade শেখাই আমার কাজ। নতুনদের জন্য ধাপে ধাপে, বাংলায়।</p>
+            <div class="cta-row">
+              <a class="btn primary" href="#services">সার্ভিস দেখুন</a>
+              <a class="btn ghost" href="#calculator">Risk Calculator ব্যবহার করুন</a>
+            </div>
+            <p class="pairs-label">যে পেয়ারগুলোতে মূলত ফোকাস করি</p>
+            <div class="pairs">
+              <span>EUR/USD</span><span>GBP/USD</span><span>USD/JPY</span><span>XAU/USD (Gold)</span>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-head">
+              <span class="pair">EUR/USD · H1</span>
+              <span class="tf">Support → Breakout → Retest</span>
+            </div>
+            <svg id="heroChart" viewBox="0 0 520 300" role="img" aria-label="শিক্ষামূলক candlestick চার্ট: দাম support থেকে উঠে resistance ভেঙে retest করছে"></svg>
+            <p class="chart-note">শিক্ষামূলক চার্ট — লাইভ দাম নয়। Basic strategy-তে আমরা ঠিক এভাবেই setup পড়তে শিখি।</p>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>৫+ বছর</b><span>Forex market-এ অভিজ্ঞতা</span></div>
+          <div class="stat"><b>৪টি</b><span>Core basic strategy setup</span></div>
+          <div class="stat"><b>১%</b><span>প্রতি trade-এ সর্বোচ্চ risk-এর নিয়ম</span></div>
+          <div class="stat"><b>১ : ২</b><span>সর্বনিম্ন risk–reward অনুপাত</span></div>
+        </div>
+      </div>
+    </div>
+
+    <main class="wrap">
+
+      <!-- ================= ABOUT ================= -->
+      <section class="section" id="about">
+        <div class="sec-head">
+          <span class="en">About Me</span>
+          <h2>আমার সম্পর্কে</h2>
+          <p>পাঁচ বছর ধরে Forex market-এ আছি। এই সময়ে সবচেয়ে বড় শিক্ষা একটাই — লাভ আসে জটিল কৌশল থেকে নয়, আসে সহজ নিয়ম প্রতিদিন মেনে চলা থেকে।</p>
+        </div>
+        <div class="about-grid">
+          <div class="profile">
+            <div class="avatar">MRH</div>
+            <h3>Mohammad Rifat Hasan</h3>
+            <p class="role">Forex Trader · Basic Strategy Mentor</p>
+            <p>নতুন trader-দের basic strategy ও risk management শেখাই — যাতে তারা অনুমানের বদলে পরিকল্পনা করে trade করতে পারে।</p>
+            <div class="meta">
+              <div><b>৫ বছর</b><span>অভিজ্ঞতা</span></div>
+              <div><b>Basic</b><span>Strategy ফোকাস</span></div>
+              <div><b>বাংলা</b><span>শেখানোর ভাষা</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>আমার লক্ষ্য ও কাজের ধরন</h3>
+            <p>শুরুতে আমিও signal-এর পেছনে ছুটেছি, over-trade করেছি, revenge trading-এ account ক্ষতিগ্রস্ত করেছি। ধীরে ধীরে বুঝেছি — market-এ টিকে থাকতে হলে দরকার মাত্র কয়েকটি প্রমাণিত basic setup, প্রতিটি trade-এর আগে লিখিত পরিকল্পনা, আর loss মেনে নেওয়ার মানসিকতা।</p>
+            <p style="margin-top:12px">এখন আমার লক্ষ্য নতুনদের সেই ভুলগুলো থেকে বাঁচানো, যেগুলো করে আমি নিজে শিখেছি। আমি কোনো “guaranteed profit” বা signal বিক্রি করি না — শেখাই কীভাবে নিজে chart পড়তে হয়, নিজে সিদ্ধান্ত নিতে হয়।</p>
+            <div class="chips">
+              <span>Support &amp; Resistance</span><span>Trendline</span><span>Price Action</span>
+              <span>Candlestick Pattern</span><span>Moving Average</span><span>Risk Management</span>
+              <span>Trading Psychology</span><span>Journaling</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SERVICES ================= -->
+      <section class="section" id="services">
+        <div class="sec-head">
+          <span class="en">Services</span>
+          <h2>আমি যে সেবা দিই</h2>
+          <p>সব সেবার কেন্দ্রে একটাই জিনিস — basic strategy ভালোভাবে বুঝে, risk নিয়ন্ত্রণে রেখে trade করা।</p>
+        </div>
+        <div class="grid g2">
+          <article class="card">
+            <span class="tag">নতুনদের জন্য</span>
+            <h3>Basic Strategy শেখা</h3>
+            <p>একদম শূন্য থেকে শুরু করে ধাপে ধাপে — pip, lot, spread থেকে শুরু করে প্রথম নিজের setup পর্যন্ত।</p>
+            <ul>
+              <li>Forex-এর মূল ধারণা: pair, pip, lot size, leverage</li>
+              <li>Support–resistance ও trendline আঁকা</li>
+              <li>Candlestick পড়া ও price action-এর ভিত্তি</li>
+              <li>Demo account-এ অনুশীলনের রুটিন</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="tag">১-টু-১</span>
+            <h3>Personal Mentoring</h3>
+            <p>আপনার বর্তমান অবস্থা অনুযায়ী ব্যক্তিগত গাইডলাইন — কোথায় ভুল হচ্ছে, কীভাবে ঠিক করবেন।</p>
+            <ul>
+              <li>আপনার আগের trade ও journal পর্যালোচনা</li>
+              <li>নিজের জন্য একটি সহজ trading plan তৈরি</li>
+              <li>Over-trading ও revenge trading বন্ধের কৌশল</li>
+              <li>সাপ্তাহিক অগ্রগতি যাচাই</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="tag">Chart Analysis</span>
+            <h3>Chart পড়তে শেখা</h3>
+            <p>অন্যের signal-এর অপেক্ষা না করে নিজে chart বিশ্লেষণ করার দক্ষতা গড়ে তোলা।</p>
+            <ul>
+              <li>Multi-timeframe analysis (D1 → H4 → H1)</li>
+              <li>Breakout, retest ও false breakout চেনা</li>
+              <li>Moving average দিয়ে trend নিশ্চিত করা</li>
+              <li>Entry, stop loss ও take profit ঠিক করা</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="tag">সবচেয়ে জরুরি</span>
+            <h3>Risk Management Plan</h3>
+            <p>Strategy যত ভালোই হোক, risk নিয়ন্ত্রণ না থাকলে account টেকে না। আপনার capital অনুযায়ী পরিকল্পনা।</p>
+            <ul>
+              <li>প্রতি trade-এ ১% risk-এর নিয়ম প্রয়োগ</li>
+              <li>সঠিক lot size হিসাব করা</li>
+              <li>দৈনিক ও সাপ্তাহিক loss limit ঠিক করা</li>
+              <li>Drawdown থেকে ধীরে ফেরার পরিকল্পনা</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= PORTFOLIO / WORK ================= -->
+      <section class="section" id="work">
+        <div class="sec-head">
+          <span class="en">Portfolio / Work</span>
+          <h2>আমার ৪টি Core Basic Setup</h2>
+          <p>পাঁচ বছরে আমি setup কমিয়েছি, বাড়াইনি। নিচের চারটি setup-ই আমার কাজের ভিত্তি — প্রতিটিতে ক্লিক করে নিয়মগুলো দেখুন।</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Strategy setup">
+          <button role="tab" aria-selected="true" data-strat="sr">Support &amp; Resistance</button>
+          <button role="tab" aria-selected="false" data-strat="trend">Trend Following</button>
+          <button role="tab" aria-selected="false" data-strat="breakout">Breakout &amp; Retest</button>
+          <button role="tab" aria-selected="false" data-strat="ma">Moving Average</button>
+        </div>
+        <div class="card strat" id="stratPanel"></div>
+      </section>
+
+      <!-- ================= CASE STUDIES ================= -->
+      <section class="section" id="cases">
+        <div class="sec-head">
+          <span class="en">Case Studies</span>
+          <h2>সমস্যা থেকে সমাধান: দুটি শিক্ষামূলক উদাহরণ</h2>
+          <p>নিচের সংখ্যাগুলো শেখানোর জন্য দেওয়া কাল্পনিক উদাহরণ — কোনো লাভের প্রতিশ্রুতি নয়। মূল বিষয় হলো প্রক্রিয়াটা।</p>
+        </div>
+        <div class="grid" style="gap:18px">
+          <article class="card">
+            <span class="tag warn">শিক্ষামূলক উদাহরণ</span>
+            <h3>Case 1: বড় lot-এ বারবার account ক্ষতি</h3>
+            <div class="steps">
+              <div class="step"><b>সমস্যা</b><p>$200 account-এ 0.10 lot দিয়ে trade; মাত্র ২০ pip বিপরীতে গেলেই account-এর বড় অংশ শেষ।</p></div>
+              <div class="step"><b>কৌশল</b><p>প্রতি trade-এ সর্বোচ্চ ১% risk — অর্থাৎ $200-এর মধ্যে মাত্র $2 ঝুঁকি নেওয়ার নিয়ম।</p></div>
+              <div class="step"><b>বাস্তবায়ন</b><p>Stop loss অনুযায়ী lot size হিসাব করে 0.01 lot-এ নামিয়ে আনা; দিনে সর্বোচ্চ ২টি trade।</p></div>
+              <div class="step"><b>ফলাফল</b><p>একটি খারাপ দিনে সর্বোচ্চ ক্ষতি সীমিত থাকে; টানা ৫টি loss-এর পরও account-এর ~৯৫% অক্ষত থাকে।</p></div>
+            </div>
+          </article>
+          <article class="card">
+            <span class="tag warn">শিক্ষামূলক উদাহরণ</span>
+            <h3>Case 2: Signal দেখে entry, plan ছাড়া exit</h3>
+            <div class="steps">
+              <div class="step"><b>সমস্যা</b><p>অন্যের signal দেখে entry, কিন্তু stop loss কোথায় জানা নেই — loss বাড়তেই থাকে, আশায় ধরে রাখা।</p></div>
+              <div class="step"><b>কৌশল</b><p>শুধু নিজের ৪টি setup-এর একটিতে, H4 trend-এর দিকে, ১:২ risk–reward হলেই entry।</p></div>
+              <div class="step"><b>বাস্তবায়ন</b><p>প্রতিটি trade-এর আগে journal-এ entry, SL, TP ও কারণ লিখে রাখা; সপ্তাহ শেষে review।</p></div>
+              <div class="step"><b>ফলাফল</b><p>Trade-এর সংখ্যা কমে, কিন্তু প্রতিটি সিদ্ধান্তের কারণ পরিষ্কার থাকে — ভুল থেকে শেখা সহজ হয়।</p></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= CALCULATOR ================= -->
+      <section class="section" id="calculator">
+        <div class="sec-head">
+          <span class="en">Risk Calculator</span>
+          <h2>Lot Size Calculator</h2>
+          <p>Trade নেওয়ার আগে হিসাব করুন — কত টাকা ঝুঁকিতে রাখছেন, আর lot size কত হওয়া উচিত। এটাই basic strategy-র প্রথম নিয়ম।</p>
+        </div>
+        <div class="card calc">
+          <form id="calcForm" novalidate>
+            <div class="field">
+              <label for="balance">Account Balance (USD)</label>
+              <input id="balance" type="number" inputmode="decimal" min="0" step="any" value="500" />
+            </div>
+            <div class="field">
+              <label for="riskPct">প্রতি Trade-এ Risk (%)</label>
+              <input id="riskPct" type="number" inputmode="decimal" min="0" step="any" value="1" />
+              <small>পরামর্শ: নতুনদের জন্য ০.৫% – ১%</small>
+            </div>
+            <div class="field">
+              <label for="slPips">Stop Loss (pip)</label>
+              <input id="slPips" type="number" inputmode="decimal" min="0" step="any" value="30" />
+            </div>
+            <div class="field">
+              <label for="pipValue">প্রতি Lot-এ Pip Value (USD)</label>
+              <input id="pipValue" type="number" inputmode="decimal" min="0" step="any" value="10" />
+              <small>EUR/USD-এর মতো major pair-এ সাধারণত $10</small>
+            </div>
+          </form>
+          <div class="result" aria-live="polite">
+            <div class="row"><span>ঝুঁকির পরিমাণ</span><b class="risk" id="riskAmt">$5.00</b></div>
+            <div class="row"><span>সাজেস্ট করা Lot Size</span><b id="lotSize">0.02</b></div>
+            <div class="row"><span>১:২ অনুপাতে Take Profit</span><b id="tpPips">60 pip</b></div>
+            <div class="row"><span>সম্ভাব্য লাভ (TP হিট হলে)</span><b id="tpAmt">$10.00</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TESTIMONIALS ================= -->
+      <section class="section" id="testimonials">
+        <div class="sec-head">
+          <span class="en">Testimonials</span>
+          <h2>শিক্ষার্থীদের মতামত</h2>
+          <p>নিচের মতামতগুলো নমুনা হিসেবে দেওয়া — আসল শিক্ষার্থীদের মতামত পেলে এখানে বসানো হবে।</p>
+        </div>
+        <div class="grid g3">
+          <article class="card">
+            <span class="tag warn">নমুনা মতামত</span>
+            <p class="quote">আগে শুধু signal খুঁজতাম। এখন নিজে support–resistance এঁকে plan করে trade নিতে পারি।</p>
+            <div class="who"><span class="ini">শি</span><div><b>শিক্ষার্থীর নাম</b><span>Basic Strategy কোর্স</span></div></div>
+          </article>
+          <article class="card">
+            <span class="tag warn">নমুনা মতামত</span>
+            <p class="quote">সবচেয়ে বড় পরিবর্তন এসেছে lot size-এ। ১% risk-এর নিয়ম মানার পর থেকে account আর হঠাৎ শেষ হয় না।</p>
+            <div class="who"><span class="ini">শি</span><div><b>শিক্ষার্থীর নাম</b><span>Personal Mentoring</span></div></div>
+          </article>
+          <article class="card">
+            <span class="tag warn">নমুনা মতামত</span>
+            <p class="quote">বাংলায় সহজ করে বোঝানো হয় বলে candlestick আর trend-এর বিষয়গুলো প্রথমবারের মতো পরিষ্কার হয়েছে।</p>
+            <div class="who"><span class="ini">শি</span><div><b>শিক্ষার্থীর নাম</b><span>Chart Analysis</span></div></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= RESUME ================= -->
+      <section class="section" id="resume">
+        <div class="sec-head">
+          <span class="en">Resume / Experience</span>
+          <h2>৫ বছরের যাত্রা</h2>
+          <p>একজন trader হিসেবে আমার বেড়ে ওঠার ধাপগুলো — ভুল, শিক্ষা আর নিয়ম গড়ে তোলার গল্প।</p>
+        </div>
+        <div class="grid g2">
+          <div class="card">
+            <div class="timeline">
+              <div class="tl">
+                <span class="when">বছর ১ – ২</span>
+                <h3>শেখা ও ভুলের পর্ব</h3>
+                <p>Forex-এর ভিত্তি শেখা, demo থেকে live account-এ যাওয়া। Over-trading আর বড় lot-এর ক্ষতি থেকে risk management-এর গুরুত্ব বোঝা।</p>
+              </div>
+              <div class="tl">
+                <span class="when">বছর ৩</span>
+                <h3>Basic Strategy-তে ফোকাস</h3>
+                <p>Indicator-এর ভিড় ছেড়ে support–resistance, trendline আর price action-এ মনোযোগ। নিজের trading journal শুরু।</p>
+              </div>
+              <div class="tl">
+                <span class="when">বছর ৪</span>
+                <h3>নিয়ম ও শৃঙ্খলা</h3>
+                <p>৪টি core setup নির্দিষ্ট করা, ১% risk ও ১:২ risk–reward-এর নিয়ম কঠোরভাবে মানা, সাপ্তাহিক review-এর অভ্যাস।</p>
+              </div>
+              <div class="tl">
+                <span class="when">বছর ৫ – এখন</span>
+                <h3>শেখানো শুরু</h3>
+                <p>নিজের অভিজ্ঞতা নতুনদের সঙ্গে ভাগ করা — basic strategy ও risk management বাংলায় সহজ করে শেখানো।</p>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>দক্ষতা ও টুলস</h3>
+            <p>যে বিষয়গুলোতে কাজ করি এবং শেখাই:</p>
+            <div class="chips">
+              <span>Technical Analysis</span><span>Price Action</span><span>Risk Management</span>
+              <span>Position Sizing</span><span>Trading Journal</span><span>MT4 / MT5</span>
+              <span>TradingView</span><span>Multi-Timeframe Analysis</span>
+            </div>
+            <h3 style="margin-top:26px">আমার Trading নীতিমালা</h3>
+            <ul>
+              <li>Plan ছাড়া কোনো trade নয়</li>
+              <li>প্রতি trade-এ সর্বোচ্চ ১% risk</li>
+              <li>Loss হলে revenge trade নয়, বিরতি</li>
+              <li>প্রতিটি trade journal-এ লেখা</li>
+            </ul>
+            <button class="btn outline" id="cvBtn" type="button" style="margin-top:22px">CV ডাউনলোড করুন (.txt)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= BLOG ================= -->
+      <section class="section" id="blog">
+        <div class="sec-head">
+          <span class="en">Blog</span>
+          <h2>অভিজ্ঞতা থেকে লেখা</h2>
+          <p>Basic strategy নিয়ে ছোট ছোট লেখা — প্রতিটি লেখা পড়তে “পুরো লেখা পড়ুন” চাপুন।</p>
+        </div>
+        <div class="grid g3" id="blogGrid"></div>
+      </section>
+
+      <!-- ================= CONTACT ================= -->
+      <section class="section" id="contact">
+        <div class="sec-head">
+          <span class="en">Contact</span>
+          <h2>যোগাযোগ করুন</h2>
+          <p>Basic strategy শেখা বা mentoring নিয়ে জানতে চাইলে নিচে তথ্য দিয়ে একটি মেসেজ তৈরি করুন, তারপর কপি করে পাঠিয়ে দিন।</p>
+        </div>
+        <div class="contact-grid">
+          <div class="card">
+            <h3>কী নিয়ে জানতে চান?</h3>
+            <ul>
+              <li>নতুন হিসেবে কোথা থেকে শুরু করবেন</li>
+              <li>Basic strategy কোর্সের বিস্তারিত</li>
+              <li>১-টু-১ mentoring-এর সময় ও প্রক্রিয়া</li>
+              <li>নিজের trading plan নিয়ে পরামর্শ</li>
+            </ul>
+            <p style="margin-top:16px">মেসেজে আপনার বর্তমান অবস্থাটা লিখলে উত্তর দেওয়া সহজ হয় — যেমন: কতদিন ধরে trade করছেন, demo নাকি live, সবচেয়ে বড় সমস্যা কোনটি।</p>
+          </div>
+          <div class="card">
+            <form id="contactForm">
+              <div class="field">
+                <label for="cName">আপনার নাম</label>
+                <input id="cName" type="text" autocomplete="name" placeholder="যেমন: রাহিম উদ্দিন" />
+              </div>
+              <div class="field">
+                <label for="cTopic">বিষয়</label>
+                <select id="cTopic">
+                  <option>Basic Strategy শিখতে চাই</option>
+                  <option>Personal Mentoring সম্পর্কে জানতে চাই</option>
+                  <option>Chart Analysis শিখতে চাই</option>
+                  <option>Risk Management নিয়ে পরামর্শ চাই</option>
+                  <option>অন্যান্য</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cMsg">আপনার বার্তা</label>
+                <textarea id="cMsg" placeholder="আপনার বর্তমান অবস্থা ও প্রশ্ন লিখুন…"></textarea>
+              </div>
+            </form>
+            <div class="msg-out" id="msgOut">উপরে তথ্য দিলে এখানে পাঠানোর মতো মেসেজ তৈরি হবে।</div>
+            <button class="btn solid" id="copyBtn" type="button" style="margin-top:16px">মেসেজ কপি করুন</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot-in">
+        <div>
+          <b>Mohammad Rifat Hasan</b>
+          <p>Forex Trading Basic Strategy · ৫ বছরের অভিজ্ঞতা</p>
+        </div>
+        <div class="disclaimer">
+          <b>ঝুঁকি সতর্কতা:</b> Forex trading অত্যন্ত ঝুঁকিপূর্ণ এবং এতে আপনার মূলধনের পুরোটাই হারাতে পারেন। এই ওয়েবসাইটের সব বিষয়বস্তু শুধুমাত্র শিক্ষামূলক — এটি কোনো আর্থিক পরামর্শ বা লাভের নিশ্চয়তা নয়। Trade করার আগে নিজে যাচাই করুন এবং হারাতে পারবেন এমন অর্থই ব্যবহার করুন।
+        </div>
+        <p style="font-size:14px">© <span id="year"></span> Mohammad Rifat Hasan</p>
+      </div>
+    </footer>
+
+    <dialog id="blogDialog" aria-labelledby="dialogTitle">
+      <div class="dialog-in">
+        <span class="tag" id="dialogTag"></span>
+        <h3 id="dialogTitle"></h3>
+        <div id="dialogBody"></div>
+        <div class="close-row">
+          <button class="btn solid" id="dialogClose" type="button">বন্ধ করুন</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      "use strict";
+      var $ = function (id) { return document.getElementById(id); };
+
+      /* ---------- toast ---------- */
+      var toastTimer;
+      function toast(msg) {
+        var t = $("toast"); t.textContent = msg; t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+      }
+
+      /* ---------- mobile nav ---------- */
+      var burger = $("burger"), navLinks = $("navLinks");
+      burger.addEventListener("click", function () {
+        var open = navLinks.classList.toggle("open");
+        burger.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      navLinks.addEventListener("click", function (e) {
+        if (e.target.tagName === "A") {
+          navLinks.classList.remove("open");
+          burger.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      /* ---------- hero candlestick chart (illustrative) ---------- */
+      (function drawHero() {
+        var svg = $("heroChart");
+        var NS = "http://www.w3.org/2000/svg";
+        function el(name, attrs) {
+          var n = document.createElementNS(NS, name);
+          for (var k in attrs) n.setAttribute(k, attrs[k]);
+          return n;
+        }
+        // [open, high, low, close] — price rises from support, breaks resistance, retests
+        var candles = [
+          [62,72,56,70],[70,78,64,66],[66,80,62,78],[78,86,72,74],[74,88,70,86],
+          [86,96,80,82],[82,94,78,92],[92,102,86,88],[88,100,84,98],[98,110,92,104],
+          [104,112,96,100],[100,114,96,112],[112,122,106,108],[108,120,104,118],
+          [118,130,112,126],[126,134,118,122],[122,134,118,132],[132,144,126,140]
+        ];
+        var W = 520, H = 300, padL = 14, padR = 92, padT = 18, padB = 26;
+        var min = 48, max = 152;
+        function y(v) { return padT + (max - v) / (max - min) * (H - padT - padB); }
+        var step = (W - padL - padR) / candles.length;
+        var bw = Math.min(16, step * 0.58);
+
+        // grid
+        [60, 90, 120, 150].forEach(function (v) {
+          svg.appendChild(el("line", { x1: padL, x2: W - padR + 8, y1: y(v), y2: y(v),
+            stroke: "#1e3d2f", "stroke-width": 1, "stroke-dasharray": "3 5" }));
+        });
+        // support & resistance
+        [[58, "Support", "#2fd598"], [108, "Resistance", "#ffb3ad"]].forEach(function (lv) {
+          svg.appendChild(el("line", { x1: padL, x2: W - padR + 8, y1: y(lv[0]), y2: y(lv[0]),
+            stroke: lv[2], "stroke-width": 1.4, "stroke-dasharray": "7 5", opacity: .75 }));
+          var t = el("text", { x: W - padR + 14, y: y(lv[0]) + 4, fill: lv[2],
+            "font-size": 12, "font-family": "IBM Plex Mono, monospace" });
+          t.textContent = lv[1]; svg.appendChild(t);
+        });
+        // candles + moving average
+        var maPts = [];
+        candles.forEach(function (c, i) {
+          var cx = padL + step * i + step / 2;
+          var up = c[3] >= c[0];
+          var color = up ? "#2fd598" : "#ff7a72";
+          var g = el("g", { "class": "candle" });
+          g.style.animationDelay = (i * 45) + "ms";
+          g.appendChild(el("line", { x1: cx, x2: cx, y1: y(c[1]), y2: y(c[2]),
+            stroke: color, "stroke-width": 2 }));
+          g.appendChild(el("rect", { x: cx - bw / 2, y: y(Math.max(c[0], c[3])),
+            width: bw, height: Math.max(3, Math.abs(y(c[0]) - y(c[3]))),
+            rx: 2, fill: color }));
+          svg.appendChild(g);
+          if (i >= 3) {
+            var s = 0; for (var j = i - 3; j <= i; j++) s += candles[j][3];
+            maPts.push(cx.toFixed(1) + "," + y(s / 4).toFixed(1));
+          }
+        });
+        svg.appendChild(el("polyline", { points: maPts.join(" "), fill: "none",
+          stroke: "#f0b35c", "stroke-width": 2, "stroke-linejoin": "round", opacity: .9 }));
+        var maLabel = el("text", { x: padL + 4, y: 16, fill: "#f0b35c",
+          "font-size": 12, "font-family": "IBM Plex Mono, monospace" });
+        maLabel.textContent = "— MA (4)"; svg.appendChild(maLabel);
+      })();
+
+      /* ---------- strategy tabs ---------- */
+      var STRATS = {
+        sr: {
+          title: "Support & Resistance Bounce",
+          desc: "দাম বারবার যেখান থেকে ফিরে আসে, সেই জায়গাই support (নিচে) ও resistance (উপরে)। দাম support-এ এসে rejection candle দিলে সেটাই আমার সবচেয়ে বিশ্বস্ত basic setup।",
+          entry: "Support-এ bullish rejection / engulfing candle",
+          sl: "Support-এর নিচে, সামান্য buffer দিয়ে",
+          tp: "পরের resistance পর্যন্ত (কমপক্ষে ১:২)",
+          svg: '<line x1="20" y1="60" x2="460" y2="60" stroke="#d64545" stroke-width="2" stroke-dasharray="8 6"/><text x="24" y="50" fill="#d64545" font-size="15" font-weight="600">Resistance</text>'
+             + '<line x1="20" y1="215" x2="460" y2="215" stroke="#0b8a5f" stroke-width="2" stroke-dasharray="8 6"/><text x="24" y="240" fill="#0b8a5f" font-size="15" font-weight="600">Support</text>'
+             + '<polyline points="30,90 110,200 175,105 245,205 315,110 385,200 450,95" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>'
+             + '<circle cx="245" cy="205" r="9" fill="none" stroke="#0b8a5f" stroke-width="3"/><text x="228" y="188" font-size="15" font-weight="700" fill="#0b8a5f">Entry</text>'
+        },
+        trend: {
+          title: "Trend Following (Higher High, Higher Low)",
+          desc: "Trend-এর বিপরীতে trade করা নতুনদের সবচেয়ে বড় ভুল। দাম যখন higher high ও higher low বানায়, তখন শুধু pullback-এ buy খুঁজি — trend-ই বন্ধু।",
+          entry: "Pullback শেষে আগের high ভাঙলে",
+          sl: "সর্বশেষ higher low-এর নিচে",
+          tp: "পরের swing high-এর উপরে (১:২ বা বেশি)",
+          svg: '<polyline points="30,225 110,150 165,190 245,105 300,145 385,60 450,95" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>'
+             + '<line x1="30" y1="245" x2="450" y2="115" stroke="#0b8a5f" stroke-width="2" stroke-dasharray="8 6"/>'
+             + '<text x="52" y="140" font-size="15" font-weight="600" fill="#0b8a5f">HH</text><text x="148" y="215" font-size="15" font-weight="600">HL</text>'
+             + '<text x="228" y="95" font-size="15" font-weight="600" fill="#0b8a5f">HH</text><text x="282" y="170" font-size="15" font-weight="600">HL</text>'
+             + '<text x="368" y="48" font-size="15" font-weight="600" fill="#0b8a5f">HH</text>'
+             + '<circle cx="300" cy="145" r="9" fill="none" stroke="#0b8a5f" stroke-width="3"/><text x="282" y="128" font-size="15" font-weight="700" fill="#0b8a5f">Entry</text>'
+        },
+        breakout: {
+          title: "Breakout & Retest",
+          desc: "Resistance ভাঙলেই লাফ দিয়ে entry নয়। দাম ভেঙে উপরে গিয়ে আবার সেই level-এ ফিরে এসে (retest) ধরে রাখলে তখন entry — এতে false breakout-এর ফাঁদ এড়ানো যায়।",
+          entry: "Retest-এ bullish candle নিশ্চিত হলে",
+          sl: "Retest level-এর নিচে",
+          tp: "Range-এর উচ্চতা অনুযায়ী measured move",
+          svg: '<line x1="20" y1="120" x2="460" y2="120" stroke="#d64545" stroke-width="2" stroke-dasharray="8 6"/><text x="24" y="110" fill="#d64545" font-size="15" font-weight="600">Resistance → Support</text>'
+             + '<polyline points="30,190 100,140 160,195 225,145 280,80 330,118 450,45" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>'
+             + '<circle cx="330" cy="118" r="9" fill="none" stroke="#0b8a5f" stroke-width="3"/><text x="300" y="100" font-size="15" font-weight="700" fill="#0b8a5f">Retest Entry</text>'
+             + '<text x="240" y="65" font-size="15" font-weight="600">Breakout</text>'
+        },
+        ma: {
+          title: "Moving Average Crossover নয়, Filter হিসেবে",
+          desc: "আমি MA crossover দেখে অন্ধভাবে entry নিই না। 50 EMA-এর উপরে দাম থাকলে শুধু buy setup, নিচে থাকলে শুধু sell setup খুঁজি — MA এখানে trend filter।",
+          entry: "EMA-র দিকে pullback + price action signal",
+          sl: "Swing low / EMA-র অপর পাশে",
+          tp: "পরের support/resistance (কমপক্ষে ১:২)",
+          svg: '<path d="M30,215 C140,205 220,150 300,110 C370,76 420,60 450,52" fill="none" stroke="#c47b12" stroke-width="3"/>'
+             + '<text x="330" y="140" font-size="15" font-weight="600" fill="#c47b12">50 EMA</text>'
+             + '<polyline points="30,190 100,225 165,140 230,165 300,85 360,105 450,40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>'
+             + '<circle cx="360" cy="105" r="9" fill="none" stroke="#0b8a5f" stroke-width="3"/><text x="338" y="88" font-size="15" font-weight="700" fill="#0b8a5f">Entry</text>'
+             + '<text x="36" y="60" font-size="15" font-weight="600">EMA-র উপরে = শুধু Buy setup</text>'
+        }
+      };
+      var panel = $("stratPanel");
+      function renderStrat(key) {
+        var s = STRATS[key];
+        panel.innerHTML =
+          '<svg viewBox="0 0 480 260" role="img" aria-label="' + s.title + ' ডায়াগ্রাম">' + s.svg + '</svg>' +
+          '<div><h3>' + s.title + '</h3><p>' + s.desc + '</p>' +
+          '<div class="rules">' +
+          '<div><b>Entry</b><span>' + s.entry + '</span></div>' +
+          '<div><b>Stop Loss</b><span>' + s.sl + '</span></div>' +
+          '<div><b>Target</b><span>' + s.tp + '</span></div>' +
+          '</div></div>';
+      }
+      var tabBtns = document.querySelectorAll(".tabs button");
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          tabBtns.forEach(function (b) { b.setAttribute("aria-selected", "false"); });
+          btn.setAttribute("aria-selected", "true");
+          renderStrat(btn.getAttribute("data-strat"));
+        });
+      });
+      renderStrat("sr");
+
+      /* ---------- risk calculator ---------- */
+      function num(id) { var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; }
+      function calc() {
+        var balance = num("balance"), riskPct = num("riskPct"),
+            sl = num("slPips"), pipValue = num("pipValue");
+        var riskAmt = balance * riskPct / 100;
+        var lot = (sl > 0 && pipValue > 0) ? riskAmt / (sl * pipValue) : 0;
+        $("riskAmt").textContent = "$" + riskAmt.toFixed(2);
+        $("lotSize").textContent = lot > 0 ? lot.toFixed(2) : "—";
+        $("tpPips").textContent = sl > 0 ? Math.round(sl * 2) + " pip" : "—";
+        $("tpAmt").textContent = "$" + (riskAmt * 2).toFixed(2);
+      }
+      ["balance", "riskPct", "slPips", "pipValue"].forEach(function (id) {
+        $(id).addEventListener("input", calc);
+      });
+      calc();
+
+      /* ---------- blog ---------- */
+      var POSTS = [
+        {
+          tag: "Risk Management", date: "Basic Strategy · পর্ব ১",
+          title: "কেন ১% Risk-এর নিয়ম আপনার Account বাঁচায়",
+          excerpt: "Strategy ভালো হলেও বড় lot একদিনেই account শেষ করে দিতে পারে। ১% নিয়মটা কীভাবে কাজ করে, হিসাবসহ বুঝুন।",
+          body: [
+            "ধরুন আপনার account-এ $500 আছে। প্রতি trade-এ ১% risk মানে আপনি সর্বোচ্চ $5 হারাতে রাজি। Stop loss যদি ৩০ pip হয়, তাহলে lot size হবে প্রায় 0.02 — উপরের calculator দিয়ে নিজে হিসাব করে দেখুন।",
+            "এই নিয়মের আসল শক্তি হলো টিকে থাকা। টানা ১০টি trade loss হলেও আপনার account-এর প্রায় ৯০% অক্ষত থাকবে। কিন্তু প্রতি trade-এ ১০% risk নিলে মাত্র ৭টি loss-এই account অর্ধেকের বেশি শেষ।",
+            "Market-এ লাভের আগে দরকার টিকে থাকা। ১% নিয়ম সেই টিকে থাকাটাই নিশ্চিত করে।"
+          ]
+        },
+        {
+          tag: "Price Action", date: "Basic Strategy · পর্ব ২",
+          title: "Support ও Resistance: Chart পড়ার প্রথম পাঠ",
+          excerpt: "দাম কোথা থেকে ফিরতে পারে আর কোথায় আটকে যেতে পারে — এই দুটি level চিনলেই chart অনেক পরিষ্কার হয়ে যায়।",
+          body: [
+            "Support হলো এমন দামের জায়গা যেখানে ক্রেতারা বারবার এসে দামকে নিচে নামতে দেয়নি। Resistance ঠিক উল্টোটা — বিক্রেতারা বারবার দামকে উপরে উঠতে বাধা দিয়েছে।",
+            "Level আঁকার সময় একটিমাত্র দাম নয়, একটি zone হিসেবে ভাবুন। যত বেশি বার দাম সেই zone থেকে ফিরেছে, level তত শক্তিশালী। আর H4 বা Daily timeframe-এর level, M5-এর level-এর চেয়ে অনেক বেশি গুরুত্বপূর্ণ।",
+            "নতুনদের জন্য পরামর্শ: প্রথমে শুধু Daily chart-এ বড় support–resistance আঁকুন, তারপর H1-এ এসে সেই level-এ price action-এর জন্য অপেক্ষা করুন।"
+          ]
+        },
+        {
+          tag: "Trading Psychology", date: "Basic Strategy · পর্ব ৩",
+          title: "Revenge Trading: Loss-এর পরের সবচেয়ে বড় ফাঁদ",
+          excerpt: "Loss-এর টাকা তখনই ফেরত পাওয়ার তাড়ায় নেওয়া trade-ই বেশিরভাগ account শেষ করে। কীভাবে এই ফাঁদ এড়াবেন?",
+          body: [
+            "একটি trade loss হওয়ার পর মন চায় সঙ্গে সঙ্গে আরেকটি বড় trade নিয়ে টাকাটা ফেরত আনতে। একেই বলে revenge trading — আর এটি প্রায় সবসময়ই আরও বড় loss ডেকে আনে।",
+            "আমার নিয়ম সহজ: দিনে টানা ২টি loss হলে সেদিনের মতো trading বন্ধ। Chart বন্ধ করে উঠে যাই। Market কালও থাকবে, কিন্তু account শেষ হলে সুযোগও শেষ।",
+            "প্রতিটি trade journal-এ লিখুন — entry-র কারণ, অনুভূতি, ফলাফল। কয়েক সপ্তাহ পর নিজেই দেখতে পাবেন কোন মানসিক অবস্থায় আপনি সবচেয়ে বেশি ভুল করেন।"
+          ]
+        }
+      ];
+      var blogGrid = $("blogGrid");
+      POSTS.forEach(function (post, i) {
+        var card = document.createElement("article");
+        card.className = "card blog-card";
+        card.innerHTML = '<span class="tag">' + post.tag + '</span>' +
+          '<p class="date">' + post.date + '</p><h3>' + post.title + '</h3>' +
+          '<p>' + post.excerpt + '</p>' +
+          '<button class="btn outline" type="button" data-post="' + i + '">পুরো লেখা পড়ুন</button>';
+        blogGrid.appendChild(card);
+      });
+      var dialog = $("blogDialog");
+      blogGrid.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-post]");
+        if (!btn) return;
+        var post = POSTS[Number(btn.getAttribute("data-post"))];
+        $("dialogTag").textContent = post.tag;
+        $("dialogTitle").textContent = post.title;
+        $("dialogBody").innerHTML = post.body.map(function (p) { return "<p>" + p + "</p>"; }).join("");
+        if (typeof dialog.showModal === "function") dialog.showModal();
+        else dialog.setAttribute("open", "");
+      });
+      $("dialogClose").addEventListener("click", function () { dialog.close(); });
+      dialog.addEventListener("click", function (e) {
+        if (e.target === dialog) dialog.close();
+      });
+
+      /* ---------- CV download ---------- */
+      $("cvBtn").addEventListener("click", function () {
+        var cv = [
+          "Mohammad Rifat Hasan",
+          "Forex Trader | Basic Strategy Mentor",
+          "----------------------------------------",
+          "",
+          "অভিজ্ঞতা: ৫ বছর Forex Trading",
+          "ফোকাস: Basic Strategy — Support & Resistance, Trend Following,",
+          "        Breakout & Retest, Moving Average (Trend Filter)",
+          "",
+          "দক্ষতা:",
+          "- Technical Analysis ও Price Action",
+          "- Risk Management ও Position Sizing (১% নিয়ম)",
+          "- Multi-Timeframe Analysis (D1 / H4 / H1)",
+          "- Trading Journal ও সাপ্তাহিক Review",
+          "- MT4 / MT5, TradingView",
+          "",
+          "সেবা:",
+          "- নতুনদের জন্য Basic Strategy শেখা",
+          "- ১-টু-১ Personal Mentoring",
+          "- Chart Analysis শেখা",
+          "- Risk Management Plan তৈরি",
+          "",
+          "নীতিমালা: Plan ছাড়া trade নয় · প্রতি trade-এ সর্বোচ্চ ১% risk ·",
+          "           সর্বনিম্ন ১:২ risk-reward · প্রতিটি trade journal-এ লেখা",
+          "",
+          "ঝুঁকি সতর্কতা: Forex trading ঝুঁকিপূর্ণ; লাভের কোনো নিশ্চয়তা নেই।"
+        ].join("\n");
+        var blob = new Blob([cv], { type: "text/plain;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "Mohammad-Rifat-Hasan-CV.txt";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+        toast("CV ডাউনলোড হচ্ছে");
+      });
+
+      /* ---------- contact message builder ---------- */
+      function buildMsg() {
+        var name = $("cName").value.trim();
+        var topic = $("cTopic").value;
+        var msg = $("cMsg").value.trim();
+        var out = $("msgOut");
+        if (!name && !msg) {
+          out.textContent = "উপরে তথ্য দিলে এখানে পাঠানোর মতো মেসেজ তৈরি হবে।";
+          out.classList.remove("ready");
+          return "";
+        }
+        var text = "আসসালামু আলাইকুম, আমি " + (name || "—") + "।\n" +
+          "বিষয়: " + topic + "\n" +
+          (msg ? msg + "\n" : "") +
+          "— Mohammad Rifat Hasan-এর Portfolio Website থেকে";
+        out.textContent = text;
+        out.classList.add("ready");
+        return text;
+      }
+      ["cName", "cTopic", "cMsg"].forEach(function (id) {
+        $(id).addEventListener("input", buildMsg);
+        $(id).addEventListener("change", buildMsg);
+      });
+      $("copyBtn").addEventListener("click", function () {
+        var text = buildMsg();
+        if (!text) { toast("আগে আপনার নাম ও বার্তা লিখুন"); return; }
+        function done() { toast("মেসেজ কপি হয়েছে — এখন পাঠিয়ে দিন"); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+        } else { fallbackCopy(text); done(); }
+      });
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (e) { /* clipboard unavailable */ }
+        ta.remove();
+      }
+
+      $("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
